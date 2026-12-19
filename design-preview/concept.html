@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Concept — Art Expressions Sarojini</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Figtree:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<style>
+  :root { --paper:#f4efe6; --paper2:#ebe3d5; --ink:#1d1916; --soft:#5a5048; --crimson:#9d2458; --green:#2f4a3a; --blue:#2c5d8a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--paper); color:var(--ink); font-family:Figtree, sans-serif; width:1440px; }
+  .serif { font-family:"Cormorant Garamond", serif; }
+  .script { font-family:"Pinyon Script", cursive; color:var(--crimson); }
+  img { display:block; }
+  /* paper grain */
+  body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:50; opacity:.18;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  header { position:absolute; top:0; left:0; right:0; z-index:10; display:flex; align-items:center; justify-content:space-between; padding:28px 56px; }
+  .brand { display:flex; gap:14px; align-items:center; }
+  .brand img { width:52px; height:52px; border-radius:50%; object-fit:cover; }
+  .brand b { font-family:"Cormorant Garamond"; font-weight:500; font-size:22px; display:block; }
+  .brand small { font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:var(--soft); }
+  nav { display:flex; gap:36px; font-size:14px; letter-spacing:.06em; }
+  nav a:last-child { color:var(--crimson); border-bottom:1px solid var(--crimson); }
+
+  /* HERO: floating collage on water */
+  .hero { position:relative; height:900px; overflow:hidden; }
+  .hero .wash { position:absolute; inset:0; background:
+      radial-gradient(60% 50% at 78% 40%, rgba(157,36,88,.10), transparent 70%),
+      radial-gradient(50% 60% at 20% 80%, rgba(44,93,138,.12), transparent 70%),
+      radial-gradient(40% 40% at 60% 90%, rgba(47,74,58,.10), transparent 70%); }
+  .float { position:absolute; box-shadow:0 30px 60px -20px rgba(29,25,22,.35); background:#fff; padding:10px; }
+  .float img { width:100%; height:100%; object-fit:cover; }
+  .f1 { width:430px; height:560px; left:690px; top:150px; transform:rotate(-2deg); }
+  .f2 { width:250px; height:330px; left:1150px; top:90px; transform:rotate(4deg); }
+  .f3 { width:230px; height:300px; left:1110px; top:470px; transform:rotate(-5deg); }
+  .f4 { width:200px; height:150px; left:560px; top:640px; transform:rotate(6deg); }
+  .f5 { width:170px; height:220px; left:1290px; top:660px; transform:rotate(3deg); opacity:.9 }
+  .blob { position:absolute; border-radius:50%; filter:blur(2px); mix-blend-mode:multiply; }
+  .hero-copy { position:absolute; left:56px; top:230px; width:600px; }
+  .eyebrow { font-size:12px; letter-spacing:.38em; text-transform:uppercase; color:var(--soft); }
+  .hero h1 { font-family:"Cormorant Garamond"; font-weight:400; font-size:104px; line-height:.95; margin:28px 0 30px; letter-spacing:-.01em; }
+  .hero h1 em { color:var(--crimson); }
+  .hero p { font-size:18px; line-height:1.6; color:var(--soft); width:460px; }
+  .btns { display:flex; gap:16px; margin-top:40px; }
+  .btn { padding:16px 28px; border-radius:999px; font-size:15px; font-weight:500; }
+  .btn.ink { background:var(--ink); color:var(--paper); }
+  .btn.line { border:1px solid var(--ink); }
+  .btn.wa { background:var(--crimson); color:#fff; }
+  .scroll { position:absolute; left:56px; bottom:48px; font-size:12px; letter-spacing:.3em; text-transform:uppercase; color:var(--soft); display:flex; gap:14px; align-items:center; }
+  .scroll::before { content:""; width:60px; height:1px; background:var(--soft); }
+  .annot { position:absolute; font-family:Figtree; font-size:11px; letter-spacing:.08em; background:#1d1916; color:#f4efe6; padding:6px 10px; border-radius:4px; z-index:20; }
+
+  /* QUOTE */
+  .quote { padding:180px 160px; text-align:center; position:relative; }
+  .quote .mark { font-family:"Cormorant Garamond"; font-size:220px; line-height:.5; color:var(--crimson); opacity:.25; }
+  .quote blockquote { font-family:"Cormorant Garamond"; font-style:italic; font-size:52px; line-height:1.25; }
+  .quote blockquote span.dim { opacity:.18; }
+  .quote cite { display:block; margin-top:40px; font-style:normal; letter-spacing:.32em; font-size:12px; text-transform:uppercase; color:var(--soft); }
+
+  /* HORIZONTAL CORRIDOR */
+  .corridor { background:var(--ink); color:var(--paper); padding:120px 0 120px 56px; overflow:hidden; }
+  .corridor-head { display:flex; justify-content:space-between; align-items:end; padding-right:56px; margin-bottom:64px; }
+  .corridor h2 { font-family:"Cormorant Garamond"; font-weight:400; font-size:80px; line-height:1; }
+  .corridor h2 em { color:#d47aa0; }
+  .track { display:flex; gap:48px; align-items:end; }
+  .piece { flex:none; }
+  .piece img { height:460px; width:auto; box-shadow:0 40px 80px -30px #000; }
+  .piece.tall img { height:540px; }
+  .piece p { margin-top:18px; font-size:14px; color:#c9bfb2; display:flex; justify-content:space-between; }
+  .piece p b { font-family:"Cormorant Garamond"; font-size:22px; font-weight:400; color:var(--paper); }
+  .counter { font-family:"Cormorant Garamond"; font-size:20px; color:#c9bfb2; }
+
+  /* MEDIUMS */
+  .mediums { display:flex; height:720px; }
+  .med { position:relative; flex:1; overflow:hidden; color:#fff; }
+  .med.open { flex:2.2; }
+  .med img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .med::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.65)); }
+  .med div { position:absolute; left:40px; bottom:40px; z-index:2; }
+  .med h3 { font-family:"Cormorant Garamond"; font-weight:400; font-size:60px; }
+  .med span { font-size:13px; letter-spacing:.2em; text-transform:uppercase; opacity:.85; }
+
+  /* ARTIST */
+  .artist { display:grid; grid-template-columns: 1fr 1fr; background:#0d0b0a; color:var(--paper); }
+  .artist img { width:100%; height:880px; object-fit:cover; object-position:top; }
+  .artist .txt { padding:120px 96px; display:flex; flex-direction:column; justify-content:center; }
+  .artist h2 { font-family:"Cormorant Garamond"; font-weight:400; font-size:96px; line-height:.95; margin:24px 0 36px; }
+  .artist p { font-size:18px; line-height:1.7; color:#cfc5b8; }
+  .stats { display:flex; gap:56px; margin-top:56px; }
+  .stats b { font-family:"Cormorant Garamond"; font-weight:400; font-size:64px; color:#e08aae; display:block; line-height:1; }
+  .stats span { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#a99e90; }
+  .places { margin-top:48px; font-family:"Cormorant Garamond"; font-style:italic; font-size:26px; color:#a99e90; }
+
+  /* OFFERS */
+  .offers { padding:160px 56px; }
+  .offers h2 { font-family:"Cormorant Garamond"; font-weight:400; font-size:72px; margin-bottom:72px; }
+  .offer { display:grid; grid-template-columns:120px 1fr 1fr 180px; align-items:center; padding:44px 0; border-top:1px solid #d8cfbf; position:relative; }
+  .offer:last-child { border-bottom:1px solid #d8cfbf; }
+  .offer .n { font-family:"Cormorant Garamond"; font-size:22px; color:var(--soft); }
+  .offer h3 { font-family:"Cormorant Garamond"; font-weight:400; font-size:54px; }
+  .offer p { font-size:17px; color:var(--soft); }
+  .offer .go { justify-self:end; width:64px; height:64px; border-radius:50%; border:1px solid var(--ink); display:grid; place-items:center; font-size:22px; }
+  .offer.hover h3 { color:var(--crimson); font-style:italic; }
+  .offer.hover .go { background:var(--crimson); border-color:var(--crimson); color:#fff; }
+  .offer .peek { position:absolute; left:28%; top:-70px; width:220px; height:280px; object-fit:cover; transform:rotate(-4deg); box-shadow:0 30px 60px -20px rgba(0,0,0,.4); }
+
+  /* CTA */
+  .cta { position:relative; height:760px; overflow:hidden; display:grid; place-items:center; text-align:center; color:#fff; }
+  .cta img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(1.1) brightness(.55); }
+  .cta div { position:relative; }
+  .cta h2 { font-family:"Cormorant Garamond"; font-weight:400; font-size:96px; line-height:1; margin:20px 0 44px; }
+  .cta .btn.wa { padding:20px 36px; font-size:17px; }
+  footer { display:flex; justify-content:space-between; padding:40px 56px; font-size:14px; color:var(--soft); }
+
+  /* WORKS page */
+  .works-page { padding:150px 56px 100px; }
+  .works-page h1 { font-family:"Cormorant Garamond"; font-weight:400; font-size:140px; line-height:.9; }
+  .works-top { display:flex; justify-content:space-between; align-items:end; margin-bottom:64px; }
+  .works-top p { width:380px; color:var(--soft); line-height:1.6; }
+  .filters { display:flex; gap:10px; margin-top:30px; }
+  .filters span { padding:10px 20px; border-radius:999px; border:1px solid #cbbfae; font-size:14px; }
+  .filters span.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .masonry { columns:3; column-gap:40px; }
+  .masonry figure { break-inside:avoid; margin-bottom:56px; }
+  .masonry img { width:100%; }
+  .masonry figcaption { display:flex; justify-content:space-between; margin-top:14px; font-size:14px; color:var(--soft); }
+  .masonry figcaption b { font-family:"Cormorant Garamond"; font-size:22px; font-weight:400; color:var(--ink); }
+  .masonry figure.hov img { transform:scale(1.02); }
+  .masonry figure.hov figcaption a { color:var(--crimson); }
+
+  /* DETAIL page */
+  .detail { display:grid; grid-template-columns:1.4fr 1fr; gap:80px; padding:150px 56px 120px; align-items:center; min-height:900px; background:linear-gradient(90deg, #e9e0d0 0 58%, var(--paper) 58%); }
+  .detail .frame { background:#fff; padding:24px; box-shadow:0 50px 100px -40px rgba(29,25,22,.5); }
+  .detail .frame img { width:100%; }
+  .detail h1 { font-family:"Cormorant Garamond"; font-weight:400; font-size:96px; line-height:.95; margin:20px 0 28px; }
+  .detail dl { display:grid; grid-template-columns:120px 1fr; gap:14px 0; margin:36px 0 44px; padding:28px 0; border-block:1px solid #d8cfbf; font-size:15px; }
+  .detail dt { color:var(--soft); }
+  .sep { height:24px; background:#999; }
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<section class="hero" id="home">
+  <div class="wash"></div>
+  <header>
+    <div class="brand"><img src="/life/logo.jpg" alt=""><div><b>Art Expressions Sarojini</b><small>Sarojini Datta</small></div></div>
+    <nav><a>Works</a><a>About</a><a>Commissions</a><a>Workshops</a><a>Enquire</a></nav>
+  </header>
+  <div class="float f2"><img src="/art/lotus-pond.jpg"></div>
+  <div class="float f1"><img src="/art/moroccan-door.jpg"></div>
+  <div class="float f3"><img src="/art/kingfisher.jpg"></div>
+  <div class="float f4"><img src="/art/sedona-red-rocks.jpg"></div>
+  <div class="float f5"><img src="/art/flame.jpg"></div>
+  <div class="hero-copy">
+    <p class="eyebrow">Art Expressions Sarojini — Sarojini Datta</p>
+    <h1>Moments of beauty, <em>held</em> in paint.</h1>
+    <p>Everyday landscapes, changing weather, and quiet places — in watercolour, acrylic, and encaustic.</p>
+    <div class="btns"><span class="btn ink">View works</span><span class="btn line">Enquire on WhatsApp</span></div>
+  </div>
+  <div class="scroll">Scroll slowly</div>
+  <div class="annot" style="left:700px;top:110px">✦ Paintings drift gently on scroll + follow the cursor (parallax)</div>
+  <div class="annot" style="left:56px;top:190px">✦ Headline letters rise in, one word at a time, like ink settling</div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="mark">“</div>
+  <blockquote>For me, painting is a way of pausing, observing and translating what I see and feel onto the canvas—<span class="dim">turning moments of beauty into something lasting.</span></blockquote>
+  <cite>— Sarojini Datta</cite>
+  <div class="annot" style="left:160px;top:120px">✦ Words fill in with colour as you scroll</div>
+</section>
+
+<section class="corridor" id="corridor">
+  <div class="corridor-head">
+    <h2>A walk through<br><em>the studio.</em></h2>
+    <span class="counter">03 / 09 &nbsp;—&nbsp; scroll →</span>
+  </div>
+  <div class="track">
+    <div class="piece"><img src="/art/rajasthani-man.jpg"><p><b>Rajasthani man with a turban</b><span>Acrylic</span></p></div>
+    <div class="piece tall"><img src="/art/temple-dancer.jpg"><p><b>Dancer in a temple doorway</b><span>Watercolour</span></p></div>
+    <div class="piece"><img src="/art/autumn-bridge.jpg"><p><b>Autumn bridge</b><span>Watercolour</span></p></div>
+    <div class="piece"><img src="/art/abstract-wave.jpg"><p><b>Abstract wave</b><span>Encaustic</span></p></div>
+  </div>
+  <div class="annot" style="left:56px;top:40px;position:relative;display:inline-block;margin-top:40px">✦ Vertical scroll moves the gallery sideways, like walking past a wall</div>
+</section>
+
+<section class="mediums" id="mediums">
+  <div class="med"><img src="/art/water-lilies.jpg"><div><span>01</span><h3>Watercolour</h3></div></div>
+  <div class="med open"><img src="/art/pattachitra-women.jpg"><div><span>02 — 6 works · View</span><h3>Acrylic</h3></div></div>
+  <div class="med"><img src="/art/fire-horizon.jpg"><div><span>03</span><h3>Encaustic</h3></div></div>
+</section>
+
+<section class="artist" id="artist">
+  <img src="/life/portrait.jpg">
+  <div class="txt">
+    <p class="eyebrow" style="color:#a99e90">The artist</p>
+    <h2>Sarojini<br><span class="script" style="font-size:110px;color:#e08aae">Datta</span></h2>
+    <p>Sarojini Datta paints from observation, reflection, and feeling. Her work is rooted in realism, and it also opens into intuitive form. She sells original paintings, accepts commissions, and holds workshops at her home studio.</p>
+    <div class="stats">
+      <div><b>16</b><span>Age at first solo show</span></div>
+      <div><b>40+</b><span>Workshops &amp; exhibitions</span></div>
+      <div><b>6</b><span>Awards &amp; honours</span></div>
+    </div>
+    <p class="places">Fabriano · Bologna · Chicago · Oman · Dubai · Patras</p>
+  </div>
+</section>
+
+<section class="offers" id="offers">
+  <h2>The studio</h2>
+  <div class="offer"><span class="n">01</span><h3>Original works</h3><p>Paintings available to enquire.</p><span class="go">→</span></div>
+  <div class="offer hover"><span class="n">02</span><h3>Commissions</h3><p>A work made for a person, a place, or a room.</p><span class="go">→</span><img class="peek" src="/art/temple-sculpture.jpg"></div>
+  <div class="offer"><span class="n">03</span><h3>Workshops</h3><p>Painting sessions at Art Expressions Sarojini, with visiting artists from time to time.</p><span class="go">→</span></div>
+</section>
+
+<section class="cta" id="cta">
+  <img src="/art/lily-pads.jpg">
+  <div>
+    <p class="eyebrow" style="color:#eee">Enquire only</p>
+    <h2>Write to<br><em>Art Expressions Sarojini.</em></h2>
+    <span class="btn wa">Enquire on WhatsApp</span>
+  </div>
+</section>
+<footer><span>Art Expressions Sarojini · Sarojini Datta</span><span>WhatsApp 83760 60537 · @artexpressionsarojini</span></footer>
+
+<div class="sep"></div>
+
+<!-- ============ WORKS ============ -->
+<section class="works-page" id="works">
+  <div class="works-top">
+    <div><h1>Works</h1><div class="filters"><span class="on">All</span><span>Watercolour</span><span>Acrylic</span><span>Encaustic</span></div></div>
+    <p>Original paintings by Sarojini Datta. Each work is enquire-only. Message the studio for availability.</p>
+  </div>
+  <div class="masonry">
+    <figure><img src="/art/lotus-pond.jpg"><figcaption><b>Lotus pond</b><span>Watercolour · <a>Enquire</a></span></figcaption></figure>
+    <figure><img src="/art/brown-hat.jpg"><figcaption><b>Portrait in a brown hat</b><span>Watercolour · <a>Enquire</a></span></figcaption></figure>
+    <figure class="hov"><img src="/art/kingfisher.jpg"><figcaption><b>Kingfisher</b><span>Watercolour · <a>Enquire</a></span></figcaption></figure>
+    <figure><img src="/art/smiling-man.jpg"><figcaption><b>Smiling man in a pink turban</b><span>Acrylic · <a>Enquire</a></span></figcaption></figure>
+    <figure><img src="/art/flame.jpg"><figcaption><b>Flame</b><span>Encaustic · <a>Enquire</a></span></figcaption></figure>
+    <figure><img src="/art/swallows-sunflowers.jpg"><figcaption><b>Swallows and sunflowers</b><span>Watercolour · <a>Enquire</a></span></figcaption></figure>
+  </div>
+  <div class="annot" style="position:relative;display:inline-block">✦ Filters reshuffle the wall with smooth layout animation</div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ============ DETAIL ============ -->
+<section class="detail" id="detail">
+  <div class="frame"><img src="/art/sedona-red-rocks.jpg"></div>
+  <div>
+    <p class="eyebrow">Watercolour · 2020</p>
+    <h1>Sedona red rocks</h1>
+    <p style="font-size:18px;line-height:1.7;color:var(--soft)">Sedona red rocks. Watercolour. An original painting by Sarojini Datta. Enquire for availability.</p>
+    <dl><dt>Artist</dt><dd>Sarojini Datta</dd><dt>Medium</dt><dd>Watercolour</dd><dt>Year</dt><dd>2020</dd><dt>Status</dt><dd>Enquire only</dd></dl>
+    <div class="btns" style="margin-top:0"><span class="btn wa">Enquire on WhatsApp</span><span class="btn line">All works</span></div>
+    <div class="annot" style="position:relative;display:inline-block;margin-top:30px">✦ Clicking a painting in the wall flies it into this frame (shared-element zoom)</div>
+  </div>
+</section>
+
+</body>
+</html>
