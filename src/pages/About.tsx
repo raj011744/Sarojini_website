@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Magnetic, ParallaxImage, Reveal, SplitWords, ease } from "../components/Motion";
+import { PartnerBadge } from "../components/Partner";
 import { WhatsAppLink } from "../components/WhatsAppLink";
-import { copy, messages } from "../content/site";
+import { copy, messages, site } from "../content/site";
 
 const sections = [
   ["Early start", copy.about.early],
@@ -47,6 +48,14 @@ export function About() {
               <p className="prose">{text}</p>
             </Reveal>
           ))}
+          <Reveal>
+            <p className="prose" style={{ marginTop: "1.1em" }}>
+              {site.partner.line}
+            </p>
+            <div style={{ marginTop: 20 }}>
+              <PartnerBadge />
+            </div>
+          </Reveal>
           <Reveal>
             <h2>Awards and honours</h2>
           </Reveal>

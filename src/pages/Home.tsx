@@ -13,6 +13,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { Magnetic, Reveal, SplitWords, ease } from "../components/Motion";
+import { PartnerBand } from "../components/Partner";
 import { WhatsAppLink } from "../components/WhatsAppLink";
 import { copy, messages, site } from "../content/site";
 import { getWork, works, type Work } from "../content/works";
@@ -28,6 +29,7 @@ export function Home() {
       <Mediums />
       <Artist />
       <Offers />
+      <PartnerBand />
       <Cta />
     </>
   );

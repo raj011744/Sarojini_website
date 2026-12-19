@@ -7,6 +7,13 @@ export const site = {
   whatsappE164: "918376060537",
   quote:
     "For me, painting is a way of pausing, observing and translating what I see and feel onto the canvas—turning moments of beauty into something lasting.",
+  partner: {
+    name: "InBidz",
+    label: "Partner Studio",
+    url: "https://inbidz.org",
+    mark: "/life/inbidz-mark.png",
+    line: "Art Expressions Sarojini is an InBidz Partner Studio.",
+  },
   nav: [
     { to: "/works", label: "Works" },
     { to: "/about", label: "About" },

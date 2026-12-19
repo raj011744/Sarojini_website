@@ -1,5 +1,6 @@
 import { messages, site } from "../content/site";
 import { whatsappUrl } from "../lib/whatsapp";
+import { PartnerBadge } from "./Partner";
 
 export function Footer() {
   return (
@@ -16,6 +17,7 @@ export function Footer() {
           {site.instagramHandle}
         </a>
       </span>
+      <PartnerBadge />
     </footer>
   );
 }

@@ -317,3 +317,16 @@ ul, ol { list-style: none; }
   .corridor-head { flex-direction: column; align-items: flex-start; gap: 8px; }
   .counter { font-size: 16px; }
 }
+
+/* InBidz partner */
+.partner-badge { display: inline-flex; align-items: center; gap: 12px; }
+.partner-badge img { width: 54px; height: auto; }
+.partner-badge span { display: flex; flex-direction: column; padding-left: 12px; border-left: 1px solid currentColor; font-size: 13px; line-height: 1.25; }
+.partner-badge b { font-size: 12px; letter-spacing: 0.24em; font-weight: 600; text-transform: uppercase; }
+.partner-badge:hover b { color: var(--crimson); }
+.partner-band { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 4vw, 56px); padding: clamp(64px, 8vw, 100px) var(--pad); border-top: 1px solid var(--line); background: linear-gradient(180deg, var(--paper), var(--paper-deep)); flex-wrap: wrap; text-align: left; }
+.partner-band > img { width: clamp(140px, 16vw, 220px); height: auto; }
+.partner-line { font-family: var(--display); font-size: clamp(26px, 2.8vw, 40px); line-height: 1.15; max-width: 22ch; margin: 10px 0 0; }
+.partner-band .text-link { margin-top: 22px; color: var(--ink); }
+.partner-band .text-link:hover { color: var(--crimson); }
+.site-footer { align-items: center; }
