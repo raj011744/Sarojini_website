@@ -200,6 +200,9 @@ ul, ol { list-style: none; }
 .filters button span { position: relative; }
 .filters { isolation: isolate; }
 
+.series { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px clamp(40px, 6vw, 80px); padding: clamp(32px, 4vw, 56px) 0; margin-bottom: clamp(48px, 6vw, 72px); border-block: 1px solid var(--line); }
+.series h2 { font-size: clamp(44px, 5.5vw, 80px); margin-top: 16px; }
+
 .wall { display: flex; gap: clamp(20px, 3vw, 40px); align-items: flex-start; }
 .wall-col { flex: 1; display: flex; flex-direction: column; gap: clamp(36px, 4vw, 56px); min-width: 0; }
 .tile .img { overflow: hidden; display: block; background: var(--paper-deep); }
@@ -221,6 +224,8 @@ ul, ol { list-style: none; }
 .detail h1 { font-size: clamp(54px, 6.6vw, 96px); margin: 20px 0 28px; }
 .detail dl { display: grid; grid-template-columns: 120px 1fr; gap: 14px 0; margin: 36px 0 8px; padding: 28px 0; border-block: 1px solid var(--line); font-size: 15px; }
 .detail dt { color: var(--soft); }
+.detail dd a { border-bottom: 1px solid currentColor; }
+.detail dd a:hover { color: var(--crimson); }
 .pager { display: flex; justify-content: space-between; gap: 20px; padding: 40px var(--pad); border-top: 1px solid var(--line); }
 .pager a { display: flex; flex-direction: column; gap: 4px; max-width: 45%; }
 .pager a:last-child { text-align: right; }

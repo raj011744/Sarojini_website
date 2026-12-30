@@ -9,8 +9,11 @@ export type Work = {
   year?: string;
   size?: string;
   sold?: boolean;
+  series?: string;
   featured?: boolean;
 };
+
+const elemental = "Elemental Awakenings";
 
 export const works: Work[] = [
   {
@@ -206,26 +209,32 @@ export const works: Work[] = [
   },
   {
     slug: "abstract-wave",
-    title: "Abstract wave",
+    title: "Solar Drift",
     medium: "Encaustic",
+    series: elemental,
     image: "/art/abstract-wave.jpg",
-    alt: "Abstract wave, encaustic by Sarojini Datta",
+    size: "23” × 30”, framed",
+    alt: "Solar Drift: abstract wave under a golden sun, encaustic by Sarojini Datta",
     featured: true,
   },
   {
     slug: "flame",
-    title: "Flame",
+    title: "Flame of the Earth",
     medium: "Encaustic",
+    series: elemental,
     image: "/art/flame.jpg",
-    alt: "Flame, encaustic by Sarojini Datta",
+    size: "23” × 30”",
+    alt: "Flame of the Earth: rising flame among greens, encaustic by Sarojini Datta",
     featured: true,
   },
   {
     slug: "orange-abstract",
-    title: "Orange abstract",
+    title: "Blaze of Wings",
     medium: "Encaustic",
+    series: elemental,
     image: "/art/orange-abstract.jpg",
-    alt: "Orange abstract, encaustic by Sarojini Datta",
+    size: "11” × 14”, framed",
+    alt: "Blaze of Wings: orange abstract, encaustic by Sarojini Datta",
   },
   {
     slug: "landscape",
@@ -245,68 +254,84 @@ export const works: Work[] = [
   },
   {
     slug: "fire-horizon",
-    title: "Fire over the horizon",
+    title: "Fireline Horizon",
     medium: "Encaustic",
+    series: elemental,
     image: "/art/fire-horizon.jpg",
-    alt: "Fire over the horizon, encaustic by Sarojini Datta",
+    size: "11” × 14”, framed",
+    alt: "Fireline Horizon: fire over the horizon, encaustic by Sarojini Datta",
   },
   {
     slug: "auric-drift",
     title: "Auric Drift",
     medium: "Encaustic",
+    series: elemental,
     image: "/art/auric-drift.jpg",
     size: "11” × 14”, framed",
     alt: "Auric Drift: sweeping gold and blue abstract, encaustic by Sarojini Datta",
   },
-  // plain descriptive labels until the artist confirms these seven titles and sizes
   {
     slug: "golden-sun-city",
-    title: "Golden sun over a city",
+    title: "Golden Horizon",
     medium: "Encaustic",
+    series: elemental,
     image: "/art/golden-sun-city.jpg",
-    alt: "Golden sun over a city, encaustic by Sarojini Datta",
+    size: "16” × 21”, framed",
+    alt: "Golden Horizon: golden sun over a city, encaustic by Sarojini Datta",
   },
   {
     slug: "red-blue-abstract",
-    title: "Red and blue abstract",
+    title: "Crimson Tide",
     medium: "Encaustic",
+    series: elemental,
     image: "/art/red-blue-abstract.jpg",
-    alt: "Red and blue abstract, encaustic by Sarojini Datta",
+    size: "11” × 14”, framed",
+    alt: "Crimson Tide: red and blue abstract, encaustic by Sarojini Datta",
   },
   {
     slug: "blue-green-landscape",
-    title: "Blue and green landscape",
+    title: "Emerald Canopy",
     medium: "Encaustic",
+    series: elemental,
     image: "/art/blue-green-landscape.jpg",
-    alt: "Blue and green landscape, encaustic by Sarojini Datta",
+    size: "10” × 13”, framed",
+    alt: "Emerald Canopy: blue and green landscape, encaustic by Sarojini Datta",
   },
   {
     slug: "violet-bloom",
-    title: "Violet bloom",
+    title: "Whisper of Dawn",
     medium: "Encaustic",
+    series: elemental,
     image: "/art/violet-bloom.jpg",
-    alt: "Violet bloom, encaustic by Sarojini Datta",
+    size: "11” × 14”, framed",
+    alt: "Whisper of Dawn: violet bloom, encaustic by Sarojini Datta",
   },
   {
     slug: "purple-bloom",
-    title: "Purple bloom",
+    title: "Celestial Bloom",
     medium: "Encaustic",
+    series: elemental,
     image: "/art/purple-bloom.jpg",
-    alt: "Purple bloom, encaustic by Sarojini Datta",
+    size: "11” × 14”, framed",
+    alt: "Celestial Bloom: purple bloom, encaustic by Sarojini Datta",
   },
   {
     slug: "rose-gold-abstract",
-    title: "Rose and gold abstract",
+    title: "Luminous Petals",
     medium: "Encaustic",
+    series: elemental,
     image: "/art/rose-gold-abstract.jpg",
-    alt: "Rose and gold abstract, encaustic by Sarojini Datta",
+    size: "11” × 14”, framed",
+    alt: "Luminous Petals: rose and gold abstract, encaustic by Sarojini Datta",
   },
   {
     slug: "amber-violet-abstract",
-    title: "Amber and violet abstract",
+    title: "Quiet Radiance",
     medium: "Encaustic",
+    series: elemental,
     image: "/art/amber-violet-abstract.jpg",
-    alt: "Amber and violet abstract, encaustic by Sarojini Datta",
+    size: "11” × 14”, framed",
+    alt: "Quiet Radiance: amber and violet abstract, encaustic by Sarojini Datta",
   },
 ];
 
@@ -316,6 +341,11 @@ export const mediums: Array<Medium | "All"> = [
   "Acrylic",
   "Encaustic",
 ];
+
+/** Size, or one shared line for encaustics whose details are not confirmed yet. */
+export function sizeLine(work: Work) {
+  return work.size ?? (work.medium === "Encaustic" ? "Original encaustic, size on enquiry" : undefined);
+}
 
 export function getWork(slug: string) {
   return works.find((work) => work.slug === slug);

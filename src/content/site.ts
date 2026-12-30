@@ -80,6 +80,14 @@ export const copy = {
     title: "Works",
     intro:
       "Original paintings by Sarojini Datta. Each work is enquire-only. Message the studio for availability.",
+    series: {
+      eyebrow: "Series · Encaustic",
+      title: "Elemental Awakenings",
+      text: [
+        "Nature is never still. It moves in cycles, in breaths, in quiet shifts of life and shadow. In Elemental Awakenings, the artist explores the subtle ways the elements speak through colour, rhythm, and fluid motion of form.",
+        "It is an exploration of the energy, movement, and transformation of the natural elements through colour, texture, and gesture. I hope each painting invites the viewer to pause, to feel, and to recognise the familiar yet unspoken presence of the elements within and around us.",
+      ],
+    },
   },
   about: {
     title: "Sarojini Datta",

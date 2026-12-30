@@ -4,7 +4,7 @@ import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { Reveal, SplitWords, ease } from "../components/Motion";
 import { WhatsAppLink } from "../components/WhatsAppLink";
 import { copy, messages } from "../content/site";
-import { mediums, works, type Medium, type Work } from "../content/works";
+import { mediums, sizeLine, works, type Medium, type Work } from "../content/works";
 
 function useColumns() {
   const get = () => (window.innerWidth < 640 ? 1 : window.innerWidth < 1000 ? 2 : 3);
@@ -63,6 +63,22 @@ export function Works() {
         </Reveal>
       </div>
 
+      {filter === "Encaustic" ? (
+        <Reveal as="section" className="series">
+          <div>
+            <p className="eyebrow">{copy.works.series.eyebrow}</p>
+            <h2 className="display">{copy.works.series.title}</h2>
+          </div>
+          <div>
+            {copy.works.series.text.map((p) => (
+              <p className="prose" key={p}>
+                {p}
+              </p>
+            ))}
+          </div>
+        </Reveal>
+      ) : null}
+
       <LayoutGroup id="wall">
         <div className="wall" aria-live="polite">
           {columns.map((col, c) => (
@@ -97,7 +113,7 @@ function Tile({ work, delay }: { work: Work; delay: number }) {
       <figcaption>
         <b>
           {work.title}
-          {work.size ? <small>{work.size}</small> : null}
+          {sizeLine(work) ? <small>{sizeLine(work)}</small> : null}
         </b>
         <span>
           {work.medium} ·{" "}

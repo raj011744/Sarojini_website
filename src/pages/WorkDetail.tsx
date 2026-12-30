@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Magnetic, SplitWords, ease } from "../components/Motion";
 import { WhatsAppLink } from "../components/WhatsAppLink";
 import { messages, site } from "../content/site";
-import { getWork, works } from "../content/works";
+import { getWork, sizeLine, works } from "../content/works";
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 24 },
@@ -66,10 +66,18 @@ export function WorkDetail() {
             <dd>{site.artist}</dd>
             <dt>Medium</dt>
             <dd>{work.medium}</dd>
-            {work.size ? (
+            {work.series ? (
+              <>
+                <dt>Series</dt>
+                <dd>
+                  <Link to="/works?medium=Encaustic">{work.series}</Link>
+                </dd>
+              </>
+            ) : null}
+            {sizeLine(work) ? (
               <>
                 <dt>Size</dt>
-                <dd>{work.size}</dd>
+                <dd>{sizeLine(work)}</dd>
               </>
             ) : null}
             {work.year ? (

@@ -16,7 +16,7 @@ import { Magnetic, Reveal, SplitWords, ease } from "../components/Motion";
 import { PartnerBand } from "../components/Partner";
 import { WhatsAppLink } from "../components/WhatsAppLink";
 import { copy, messages, site } from "../content/site";
-import { getWork, works, type Work } from "../content/works";
+import { getWork, sizeLine, works, type Work } from "../content/works";
 
 const pick = (slug: string) => getWork(slug)!;
 
@@ -282,7 +282,7 @@ function Piece({ work, i }: { work: Work; i: number }) {
       <p>
         <b>
           {work.title}
-          {work.size ? <small>{work.size}</small> : null}
+          {sizeLine(work) ? <small>{sizeLine(work)}</small> : null}
         </b>
         <span>{work.medium}</span>
       </p>
