@@ -59,13 +59,19 @@ export function WorkDetail() {
             <SplitWords text={work.title} delay={0.6} />
           </h1>
           <motion.p className="prose" {...fade(0.9)}>
-            {work.title}. {work.medium}. An original painting by {site.artist}. Enquire for availability.
+            {work.title}. {work.medium}. An original painting by {site.artist}. {work.sold ? "This painting has been sold." : "Enquire for availability."}
           </motion.p>
           <motion.dl {...fade(1.05)}>
             <dt>Artist</dt>
             <dd>{site.artist}</dd>
             <dt>Medium</dt>
             <dd>{work.medium}</dd>
+            {work.size ? (
+              <>
+                <dt>Size</dt>
+                <dd>{work.size}</dd>
+              </>
+            ) : null}
             {work.year ? (
               <>
                 <dt>Year</dt>
@@ -73,11 +79,11 @@ export function WorkDetail() {
               </>
             ) : null}
             <dt>Status</dt>
-            <dd>Enquire only</dd>
+            <dd>{work.sold ? "Sold" : "Enquire only"}</dd>
           </motion.dl>
           <motion.div className="btns" {...fade(1.2)}>
             <Magnetic>
-              <WhatsAppLink className="btn wa" message={messages.artworkShort(work.title)}>
+              <WhatsAppLink className="btn wa" message={work.sold ? messages.general : messages.artworkShort(work.title)}>
                 Enquire on WhatsApp
               </WhatsAppLink>
             </Magnetic>

@@ -204,6 +204,8 @@ Every WhatsApp message must name the studio and say it came from the website.
 
 ## Artwork catalogue
 
+**Updated 30 December 2026:** the artist has since sent confirmed titles and sizes. `src/content/works.ts` holds them and overrides the labels below. Works still without a confirmed title keep a plain descriptive label.
+
 Use the confirmed titles below. Do not invent poetic titles for these works.
 
 ### Watercolour

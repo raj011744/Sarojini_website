@@ -207,6 +207,9 @@ function InkWord({ word, i, n, progress }: { word: string; i: number; n: number;
 
 /* ---------- Corridor: vertical scroll walks you sideways past a gallery wall ---------- */
 
+// px of scroll per px the paintings move: higher is slower
+const CORRIDOR_SLOWNESS = 2.5;
+
 function Corridor() {
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -236,7 +239,7 @@ function Corridor() {
   );
 
   return (
-    <section ref={section} className="corridor" style={{ height: `calc(100vh + ${distance}px)` }}>
+    <section ref={section} className="corridor" style={{ height: `calc(100vh + ${distance * CORRIDOR_SLOWNESS}px)` }}>
       <div className="corridor-sticky">
         <div className="corridor-head">
           <h2 className="display">
@@ -273,10 +276,14 @@ function Piece({ work, i }: { work: Work; i: number }) {
       transition={{ duration: 1.2, ease, delay: Math.min(i, 4) * 0.1 }}
     >
       <Link to={`/works/${work.slug}`}>
-        <img src={work.image} alt={work.alt} loading="lazy" />
+        {/* not lazy: the corridor's scroll length depends on these widths */}
+        <img src={work.image} alt={work.alt} />
       </Link>
       <p>
-        <b>{work.title}</b>
+        <b>
+          {work.title}
+          {work.size ? <small>{work.size}</small> : null}
+        </b>
         <span>{work.medium}</span>
       </p>
     </motion.figure>
@@ -340,7 +347,7 @@ function Mediums() {
 function Artist() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const photoY = useTransform(scrollYProgress, [0, 1], [-60, 60]);
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, window.innerWidth < 980 ? 12 : 60]);
   const photoRef = useRef<HTMLDivElement>(null);
   const photoIn = useInView(photoRef, { once: true, amount: 0.25 });
   const [first, last] = site.artist.split(" ");
@@ -353,7 +360,7 @@ function Artist() {
           animate={photoIn ? { clipPath: "inset(0 0% 0 0)" } : undefined}
           transition={{ duration: 1.6, ease }}
         >
-          <motion.img src="/life/portrait.jpg" alt={site.artist} loading="lazy" style={{ y: photoY, scale: 1.12 }} />
+          <motion.img src="/life/portrait.jpg" alt={site.artist} loading="lazy" style={{ y: photoY, scale: 1.12, originY: 0 }} />
         </motion.div>
       </div>
       <div className="txt">

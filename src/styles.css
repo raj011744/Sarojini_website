@@ -127,7 +127,7 @@ ul, ol { list-style: none; }
 .track { display: flex; gap: clamp(24px, 3.4vw, 48px); align-items: flex-end; padding: 0 var(--pad); width: max-content; will-change: transform; }
 .piece img { height: clamp(260px, 46vh, 500px); width: auto; box-shadow: 0 40px 80px -30px #000; }
 .piece:nth-child(3n + 2) img { height: clamp(300px, 54vh, 560px); }
-.piece p { margin-top: 18px; font-size: 14px; color: #c9bfb2; display: flex; justify-content: space-between; gap: 24px; }
+.piece p { margin-top: 18px; font-size: 14px; color: #c9bfb2; display: flex; justify-content: space-between; gap: 24px; width: 0; min-width: 100%; }
 .piece p b { font-family: var(--display); font-size: 22px; font-weight: 400; color: var(--paper); }
 .piece a { display: block; overflow: hidden; }
 .piece a img { transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -208,6 +208,9 @@ ul, ol { list-style: none; }
 .tile figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 14px; font-size: 14px; color: var(--soft); }
 .tile figcaption b { font-family: var(--display); font-size: 22px; font-weight: 400; color: var(--ink); line-height: 1.2; }
 .tile figcaption span { white-space: nowrap; }
+.tile small, .piece small { display: block; margin-top: 4px; font-family: var(--sans); font-size: 13px; }
+.tile small { color: var(--soft); }
+.piece small { color: #c9bfb2; }
 .tile figcaption a:hover, .tile:hover figcaption .enq { color: var(--crimson); }
 .enq { border-bottom: 1px solid currentColor; }
 
@@ -270,8 +273,16 @@ ul, ol { list-style: none; }
   .hero-copy { padding-top: 140px; padding-bottom: 0; }
   .hero-stage { position: relative; inset: auto; height: 560px; margin: 20px var(--pad) 90px; }
   .scroll-cue { display: none; }
-  .artist, .about, .split, .detail { grid-template-columns: 1fr; }
-  .artist .photo img { min-height: 0; max-height: 620px; }
+  .about, .split, .detail { grid-template-columns: 1fr; }
+  /* photo sits beside her name; the rest of the text runs full width below */
+  .artist { grid-template-columns: 1fr 42%; column-gap: 16px; padding: 80px 24px; }
+  .artist .txt { display: contents; }
+  .artist .txt > * { grid-column: 1 / -1; justify-self: start; }
+  .artist .txt > :first-child { grid-area: 1 / 1; align-self: end; }
+  .artist h2 { grid-area: 2 / 1; font-size: clamp(44px, 15vw, 110px); margin: 16px 0 0; }
+  /* fixed ratio: at auto height the lazy photo is 0px tall and never loads */
+  .artist .photo { grid-area: 1 / 2 / span 2; aspect-ratio: 3 / 4; margin-bottom: 36px; }
+  .artist .photo img { min-height: 0; }
   .detail { background: var(--paper); }
   .about .portrait, .split .art { position: relative; top: 0; max-width: 560px; }
   .mediums { flex-direction: column; height: auto; }

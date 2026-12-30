@@ -95,12 +95,19 @@ function Tile({ work, delay }: { work: Work; delay: number }) {
         <img src={work.image} alt={work.alt} loading="lazy" />
       </Link>
       <figcaption>
-        <b>{work.title}</b>
+        <b>
+          {work.title}
+          {work.size ? <small>{work.size}</small> : null}
+        </b>
         <span>
           {work.medium} ·{" "}
-          <WhatsAppLink className="enq" message={messages.artwork(work.title)}>
-            Enquire
-          </WhatsAppLink>
+          {work.sold ? (
+            "Sold"
+          ) : (
+            <WhatsAppLink className="enq" message={messages.artwork(work.title)}>
+              Enquire
+            </WhatsAppLink>
+          )}
         </span>
       </figcaption>
     </motion.figure>
